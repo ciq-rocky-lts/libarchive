@@ -2,7 +2,7 @@
 
 Name:           libarchive
 Version:        3.5.3
-Release:        6.1%{?dist}
+Release:        6.2%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
@@ -22,6 +22,9 @@ Patch5:		%{name}-3.5.3-Fix-CVE-2025-25724.patch
 Patch6:		%{name}-3.5.3-Fix-CVE-2025-5914.patch
 Patch7: libarchive-3.5.3-CVE-2025-5917.patch
 
+Patch1001: CVE-2026-5121.patch
+
+BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bison
 BuildRequires:  bzip2-devel
@@ -29,6 +32,7 @@ BuildRequires:  e2fsprogs-devel
 BuildRequires:  gcc
 BuildRequires:  libacl-devel
 BuildRequires:  libattr-devel
+BuildRequires:  libtool
 BuildRequires:  libxml2-devel
 BuildRequires:  libzstd-devel
 BuildRequires:  lz4-devel
@@ -88,6 +92,10 @@ standard output.
 
 %prep
 %autosetup -p1
+# CVE-2026-5121.patch touches Makefile.am; regenerate the build system so
+# make's rebuild rules don't trip over the automake version mismatch between
+# the tarball (1.16.1) and the buildroot (1.16.2).
+autoreconf -vfi
 
 
 %build
@@ -224,6 +232,9 @@ run_testsuite
 
 
 %changelog
+* Mon Aug 03 2026 Pratham Patel <ppatel@ciq.com> - 3.5.3-6.2
+- Fix CVE-2026-5121
+
 * Fri Feb 27 2026 Max Spevack <max@ciq.com> - 3.5.3-6.1
 - Fix CVE-2025-5917
 
