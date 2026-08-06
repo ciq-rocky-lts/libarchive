@@ -2,7 +2,7 @@
 
 Name:           libarchive
 Version:        3.5.3
-Release:        6.2%{?dist}
+Release:        6.3%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
@@ -22,7 +22,9 @@ Patch5:		%{name}-3.5.3-Fix-CVE-2025-25724.patch
 Patch6:		%{name}-3.5.3-Fix-CVE-2025-5914.patch
 Patch7: libarchive-3.5.3-CVE-2025-5917.patch
 
-Patch1001: CVE-2026-5121.patch
+Patch1001: CVE-2026-4111.patch
+Patch1002: CVE-2026-4424.patch
+Patch1003: CVE-2026-5121.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -232,6 +234,10 @@ run_testsuite
 
 
 %changelog
+* Thu Aug 06 2026 Pratham Patel <ppatel@ciq.com> - 3.5.3-6.3
+- Fix CVE-2026-4111
+- Fix CVE-2026-4424
+
 * Mon Aug 03 2026 Pratham Patel <ppatel@ciq.com> - 3.5.3-6.2
 - Fix CVE-2026-5121
 
