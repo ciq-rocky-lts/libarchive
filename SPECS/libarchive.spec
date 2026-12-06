@@ -2,7 +2,7 @@
 
 Name:           libarchive
 Version:        3.5.3
-Release:        6%{?dist}
+Release:        6.1%{?dist}
 Summary:        A library for handling streaming archive formats
 
 License:        BSD
@@ -20,6 +20,12 @@ Patch4:		%{name}-3.5.3-Fix-CVE-2022-36227.patch
 Patch5:		%{name}-3.5.3-Fix-CVE-2025-25724.patch
 # Source: https://github.com/libarchive/libarchive/commit/09685126fcec664e2b8ca595e1fc371bd494d209
 Patch6:		%{name}-3.5.3-Fix-CVE-2025-5914.patch
+# CVE-2026-14164 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libarchive/-/raw/r9/SOURCES/libarchive-3.5.3-Fix-CVE-2026-14164_part1.patch
+Patch7: libarchive-3.5.3-Fix-CVE-2026-14164_part1.patch
+# CVE-2026-14164 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/libarchive/-/raw/r9/SOURCES/libarchive-3.5.3-Fix-CVE-2026-14164_part2.patch
+Patch8: libarchive-3.5.3-Fix-CVE-2026-14164_part2.patch
+# CVE-2026-4111 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/libarchive/-/raw/r9/SOURCES/libarchive-3.5.3-Fix-CVE-2026-4111.patch (context lines adapted to the target tree)
+Patch9: libarchive-3.5.3-CVE-2026-4111.patch
 
 BuildRequires:  automake
 BuildRequires:  bison
@@ -223,6 +229,10 @@ run_testsuite
 
 
 %changelog
+* Sun Dec 06 2026 pmp <packager@ciq.com> - 3.5.3-6.1
+- Fix CVE-2026-14164
+- Fix CVE-2026-4111
+
 * Wed Aug 13 2025 Lukas Javorsky <ljavorsk@redhat.com> - 3.5.3-6
 - Resolves: CVE-2025-5914
 
